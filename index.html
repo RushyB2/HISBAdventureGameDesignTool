@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harrow Bangkok Direction Map Builder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Map controls">
+      <header class="brand">
+        <div class="school-mark" aria-hidden="true">HISB</div>
+        <div class="brand-copy">
+          <p class="eyebrow">Harrow International School Bangkok</p>
+          <h1>Direction Map Builder</h1>
+          <p class="credit">Created by Mr Rushbrooke and Codex</p>
+        </div>
+        <button class="icon-button" id="resetButton" title="Clear board" aria-label="Clear board">↺</button>
+      </header>
+
+      <section class="tool-section">
+        <div class="section-title">
+          <h2>Build</h2>
+        </div>
+        <div class="button-row">
+          <button id="addBoxButton" class="primary-button">＋ Box</button>
+          <button id="connectModeButton" class="secondary-button" aria-pressed="false">↔ Link</button>
+        </div>
+        <p class="hint">Select a box, choose a compass handle, then select another box.</p>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-title">
+          <h2>Print Details</h2>
+        </div>
+        <label class="field">
+          <span>Title</span>
+          <input id="mapTitleInput" type="text" autocomplete="off" placeholder="Student name or class">
+        </label>
+        <label class="field">
+          <span>Project Name</span>
+          <input id="projectNameInput" type="text" autocomplete="off" placeholder="Project name">
+        </label>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-title">
+          <h2>Selected Box</h2>
+        </div>
+        <label class="field">
+          <span>Name</span>
+          <input id="boxNameInput" type="text" autocomplete="off" disabled>
+        </label>
+        <div class="button-row">
+          <button id="renameBoxButton" class="secondary-button" disabled>✓ Rename</button>
+          <button id="deleteBoxButton" class="danger-button" disabled>⌫ Delete</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-title">
+          <h2>Selected Link</h2>
+        </div>
+        <label class="field">
+          <span>From</span>
+          <select id="linkFromSelect" disabled></select>
+        </label>
+        <label class="field">
+          <span>Direction</span>
+          <select id="linkDirectionSelect" disabled>
+            <option>N</option>
+            <option>NE</option>
+            <option>E</option>
+            <option>SE</option>
+            <option>S</option>
+            <option>SW</option>
+            <option>W</option>
+            <option>NW</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>To</span>
+          <select id="linkToSelect" disabled></select>
+        </label>
+        <div class="button-row">
+          <button id="applyLinkButton" class="secondary-button" disabled>✓ Apply</button>
+          <button id="deleteLinkButton" class="danger-button" disabled>⌫ Delete</button>
+        </div>
+      </section>
+
+      <section class="tool-section">
+        <div class="section-title">
+          <h2>Data</h2>
+        </div>
+        <div class="button-row">
+          <button id="exportButton" class="secondary-button">⇩ Export</button>
+          <button id="importButton" class="secondary-button">⇧ Import</button>
+        </div>
+        <button id="printButton" class="secondary-button wide-button">⎙ Print / PDF</button>
+        <input id="importFileInput" type="file" accept="application/json" hidden>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-label="Diagram workspace">
+      <div class="print-header" aria-hidden="true">
+        <p>Harrow International School Bangkok</p>
+        <h2 id="printTitle">Untitled Map</h2>
+        <span id="printProject">Project: Not set</span>
+      </div>
+      <div class="topbar">
+        <div class="status">
+          <strong id="modeLabel">Select and move boxes</strong>
+          <span id="statusText">Drag boxes around the board. Links stay attached.</span>
+        </div>
+        <div class="view-switch" aria-label="Workspace view">
+          <button id="mapViewButton" class="view-button active" type="button">Map</button>
+          <button id="codeViewButton" class="view-button" type="button">Code</button>
+        </div>
+        <div class="compass">
+          <span>N</span>
+          <span>NE</span>
+          <span>E</span>
+          <span>SE</span>
+          <span>S</span>
+          <span>SW</span>
+          <span>W</span>
+          <span>NW</span>
+        </div>
+      </div>
+      <div id="board" class="board view-panel active" role="application" aria-label="Room direction diagram editor">
+        <svg id="linkLayer" class="link-layer" aria-hidden="true"></svg>
+        <div id="boxLayer" class="box-layer"></div>
+      </div>
+      <section id="codeView" class="code-view view-panel" aria-label="Boilerplate code generator">
+        <div class="code-toolbar">
+          <div>
+            <h2 id="codeTitle">VB.NET Boilerplate</h2>
+            <p id="codeDescription">Each room box becomes one subroutine.</p>
+          </div>
+          <div class="code-actions">
+            <button id="copyCodeButton" class="secondary-button" type="button">Copy</button>
+            <button id="downloadCodeButton" class="secondary-button" type="button">Download .vb</button>
+          </div>
+        </div>
+        <div class="language-tabs" aria-label="Boilerplate language">
+          <button class="language-button active" data-language="vbnet" type="button">VB.NET</button>
+          <button class="language-button" data-language="smallbasic" type="button">Small Basic</button>
+          <button class="language-button" data-language="python" type="button">Python</button>
+          <button class="language-button" data-language="java" type="button">Java</button>
+          <button class="language-button" data-language="csharp" type="button">C#</button>
+        </div>
+        <pre class="code-output"><code id="vbCodeOutput"></code></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
